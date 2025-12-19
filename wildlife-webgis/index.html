@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wildlife WebGIS</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Murchison Falls National Park Wildlife Monitoring WebGIS</h1>
+  </header>
+
+  <!-- Control Panel -->
+  <div class="panel" id="controls">
+    <div class="row">
+      <label>Species</label>
+      <select id="speciesFilter">
+        <option value="ALL">All species</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <label>Search (species/observer)</label>
+      <input id="searchBox" type="text" placeholder="e.g., Elephant or Ranger A" />
+    </div>
+
+    <div class="row buttons">
+      <button id="clearBtn">Clear filters</button>
+      <button id="toggleLegendBtn">Legend</button>
+      <button id="exportGeojsonBtn">Export GeoJSON</button>
+      <button id="exportCsvBtn">Export CSV</button>
+    </div>
+
+    <hr />
+
+    <div class="row">
+      <label>Add new sighting (local)</label>
+      <button id="toggleFormBtn">Open form</button>
+    </div>
+  </div>
+
+  <!-- Reporting Form (local storage demo) -->
+  <div class="panel" id="reportPanel" style="display:none;">
+    <h3>Report Sighting</h3>
+    <div class="row"><label>Species</label><input id="rSpecies" type="text" placeholder="e.g., Lion" /></div>
+    <div class="row"><label>Group size</label><input id="rGroup" type="number" min="1" /></div>
+    <div class="row"><label>Date</label><input id="rDate" type="date" /></div>
+    <div class="row"><label>Time</label><input id="rTime" type="time" /></div>
+    <div class="row"><label>Observer</label><input id="rObserver" type="text" /></div>
+    <div class="row">
+  <label>Photo</label>
+  <input id="rPhotoFile" type="file" accept="image/*" />
+</div>
+
+    <div class="row"><label>Notes</label><textarea id="rNotes" rows="3"></textarea></div>
+
+    <div class="row buttons">
+      <button id="useMyLocationBtn">Use my location</button>
+      <button id="submitReportBtn">Save sighting</button>
+      <button id="closeFormBtn">Close</button>
+    </div>
+    <small>Saved locally in your browser (localStorage). You can export later.</small>
+  </div>
+
+  <!-- Table Panel -->
+  <div class="panel" id="tablePanel">
+    <div class="tableHeader">
+      <h3>Sightings</h3>
+      <button id="toggleTableBtn">Hide</button>
+    </div>
+    <div id="tableWrap"></div>
+  </div>
+
+  <!-- Map -->
+  <div id="map"></div>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- MarkerCluster plugin (for clustering) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+  <!-- Your CSS/JS -->
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js"></script>
+</body>
+</html>
